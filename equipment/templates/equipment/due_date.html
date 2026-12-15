@@ -1,0 +1,5 @@
+{% if loan and not loan.returned_at and loan.due_date < today %}
+<span class="overdue">{{ loan.due_date|date:"Y/m/d" }}（期限切れ）</span>
+{% else %}
+{{ loan.due_date|date:"Y/m/d"|default:"-" }}
+{% endif %}

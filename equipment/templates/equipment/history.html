@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ item.name }}の貸出履歴</h1>
+<table border="1" cellpadding="6">
+    <tr><th>借りた人</th><th>貸出日時</th><th>返却予定</th><th>返却状況</th></tr>
+    {% for loan in loans %}
+    <tr>
+        <td>{{ loan.borrower.get_username }}</td>
+        <td>{{ loan.borrowed_at|date:"Y/m/d H:i" }}</td>
+        <td>{% include "equipment/due_date.html" %}</td>
+        <td>{{ loan.returned_at|date:"Y/m/d H:i"|default:"貸出中" }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">貸出履歴がありません。</td></tr>
+    {% endfor %}
+</table>
+<p><a href="{% url 'equipment:list' %}">備品一覧へ戻る</a></p>
+{% endblock %}
